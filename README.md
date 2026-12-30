@@ -9,9 +9,9 @@
 ## 从这里开始
 
 1. 打开 [30 天刷题计划](PLAN.md)，在每完成一项后把 `[ ]` 改成 `[x]`。
-2. 在 [题目总索引](docs/problem-index.md) 找到当天的题，先只读题目描述，自己写代码和测试。
-3. 在 VS Code 中按 `Ctrl+Shift+P` → `Tasks: Run Task`，运行「Go: 测试当前题目」或「Go: 全部测试」。
-4. 卡住时再读该题的 `README.md`，对比多种解法和易错点；最后不看题解独立复现。
+2. 按计划日的安排进入 [练习区](practice/README.md)：在 `practice/dayNN/<题号-slug>/solution.go` 里只有函数/类型签名和 TODO，直接填写自己的实现；同目录的 `solution_test.go` 已经准备好。
+3. 在 VS Code 中按 `Ctrl+Shift+P` → `Tasks: Run Task`，运行「Go: 测试当前题目」验证你的实现；全部练完后可运行「练习: 全部练习测试」。
+4. 卡住或做完后，再读 [题目总索引](docs/problem-index.md) 对应题目 README，对比多种解法和易错点；最后不看题解独立复现。
 5. 用「工程: 查看刷题进度」或 `go run ./tools/progress` 查看本计划的完成情况。
 
 ## 题目地图
@@ -50,6 +50,12 @@ algo/
 │   │       ├── README.md         # 题目讲解、多解法与变体
 │   │       ├── solution.go       # 可编译的 Go 参考实现
 │   │       └── solution_test.go  # 表驱动测试与边界测试
+├── practice/                     # 你自己的答题区（独立 Go 模块 algo-practice）
+│   ├── go.mod
+│   ├── README.md                 # 练习说明与按天索引
+│   └── dayNN/<题号-slug>/
+│       ├── solution.go           # 只有函数/类型签名与 TODO
+│       └── solution_test.go      # 已准备好的验证测试（只测主接口）
 ├── docs/
 │   ├── study-guide.md            # 刷题方法与复盘模板
 │   ├── go-interview-checklist.md # Go 面试与编码表达检查清单
@@ -84,6 +90,9 @@ go test -count=1 ./...
 # 只测某道题（在题目目录执行，或在 VS Code 中直接运行任务）
 go test -v -count=1 .
 
+# 练习区全部测试（在 practice 独立模块执行；未完成的 TODO 会失败）
+Push-Location practice; go test -count=1 ./...; Pop-Location
+
 # 静态检查与工程校验
 go vet ./...
 go run ./tools/verify
@@ -100,10 +109,11 @@ go run ./tools/lcsync
 
 ## VS Code 工作流
 
-- 打开任意题目的 `solution.go` 或 `solution_test.go`，按 `Ctrl+Shift+P` → `Tasks: Run Task`：
+- 打开 `practice/dayNN/.../solution.go`（自己的练习）或 `problems/.../solution.go`（参考），按 `Ctrl+Shift+P` → `Tasks: Run Task`：
   - 「Go: 测试当前题目」：运行当前题目目录下全部测试（详细输出）。
   - 「Go: 编译当前题目」：只编译测试、不执行用例，用来快速检查语法和类型。
   - 「Go: 全部测试」：运行全仓库测试，提交前回归。
+  - 「练习: 全部练习测试」：在 `practice/` 独立模块运行全部练习测试；全部完成后应通过。
   - 「Go: 静态检查」：运行 `go vet ./...`。
   - 「工程: 校验题库与计划」/「工程: 查看刷题进度」/「工程: 同步力扣账号数据」：维护与进度工具。
 - 调试：打开测试文件，在左侧行号旁打断点，选择「调试当前题目测试」配置后按 `F5`。

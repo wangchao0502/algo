@@ -74,6 +74,26 @@
       "problemMatcher": []
     },
     {
+      "label": "练习: 全部练习测试",
+      "detail": "在 practice 独立模块运行全部练习测试；未实现的 TODO 模板会失败，全部完成后应通过",
+      "type": "process",
+      "command": "C:\\Users\\Raphael\\Tools\\go\\bin\\go.exe",
+      "args": [
+        "test",
+        "-count=1",
+        "./..."
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/practice"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
       "label": "Go: 静态检查",
       "detail": "运行 go vet ./...，检查可疑代码与常见错误",
       "type": "process",

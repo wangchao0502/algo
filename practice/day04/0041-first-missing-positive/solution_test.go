@@ -1,0 +1,106 @@
+package practice
+
+import (
+	"math/rand"
+	"slices"
+	"testing"
+)
+
+// firstMissingPositiveBrute 复制输入后用集合从小到大查找，仅用于测试对拍。
+func firstMissingPositiveBrute(nums []int) int {
+	present := make(map[int]struct{}, len(nums))
+	for _, v := range nums {
+		if v > 0 {
+			present[v] = struct{}{}
+		}
+	}
+	for candidate := 1; ; candidate++ {
+		if _, ok := present[candidate]; !ok {
+			return candidate
+		}
+	}
+}
+
+func TestFirstMissingPositive(t *testing.T) {
+	tests := []struct {
+		name string
+		nums []int
+		want int
+	}{
+		{"示例一", []int{1, 2, 0}, 3},
+		{"示例二", []int{3, 4, -1, 1}, 2},
+		{"示例三", []int{7, 8, 9, 11, 12}, 1},
+		{"空数组", []int{}, 1},
+		{"单元素一", []int{1}, 2},
+		{"单元素二", []int{2}, 1},
+		{"单元素零", []int{0}, 1},
+		{"单元素负数", []int{-1}, 1},
+		{"重复值", []int{1, 1}, 2},
+		{"全同二", []int{2, 2, 2}, 1},
+		{"完整连续", []int{1, 2, 3, 4, 5}, 6},
+		{"乱序完整", []int{3, 1, 2}, 4},
+		{"缺一", []int{2, 3, 4}, 1},
+		{"缺五", []int{1, 2, 3, 4, 6}, 5},
+		{"含负数", []int{3, -1, 1, 2}, 4},
+		{"全负数", []int{-1, -2, -3}, 1},
+		{"缺三", []int{2, 1, 4}, 3},
+		{"大值越界", []int{100000, 1, 2}, 3},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			original := append([]int(nil), tc.nums...)
+			nums := append([]int(nil), tc.nums...)
+			got := firstMissingPositive(nums)
+			if got != tc.want {
+				t.Fatalf("nums=%v: got %d, want %d", original, got, tc.want)
+			}
+			assertInPlaceState(t, original, nums)
+		})
+	}
+}
+
+// assertInPlaceState 检查原地交换的两个后置条件：
+// 1. 元素多重集合不变（只发生了交换）；
+// 2. 每个位置上的值要么已归位，要么越界，要么是某个已归位值的重复副本。
+func assertInPlaceState(t *testing.T, input, got []int) {
+	t.Helper()
+	n := len(input)
+	sortedInput := append([]int(nil), input...)
+	sortedGot := append([]int(nil), got...)
+	slices.Sort(sortedInput)
+	slices.Sort(sortedGot)
+	if !slices.Equal(sortedInput, sortedGot) {
+		t.Fatalf("input=%v: 原地操作改变了元素多重集合，得到 %v", input, got)
+	}
+	for i, v := range got {
+		if v == i+1 {
+			continue
+		}
+		if v < 1 || v > n {
+			continue
+		}
+		if got[v-1] == v {
+			continue // 重复值：它的某个副本已经归位。
+		}
+		t.Fatalf("input=%v: 结果 %v 中下标 %d 的合法值 %d 既未归位也没有已归位的同值副本", input, got, i, v)
+	}
+}
+
+// TestFirstMissingPositiveRandomized 用固定随机种子与集合参照对拍，并验证原地实现的数组状态。
+func TestFirstMissingPositiveRandomized(t *testing.T) {
+	rng := rand.New(rand.NewSource(41))
+	for range 500 {
+		n := rng.Intn(13)
+		nums := make([]int, n)
+		for i := range nums {
+			nums[i] = rng.Intn(16) - 5
+		}
+		want := firstMissingPositiveBrute(nums)
+		gotNums := append([]int(nil), nums...)
+		got := firstMissingPositive(gotNums)
+		if got != want {
+			t.Fatalf("nums=%v: got %d, want %d", nums, got, want)
+		}
+		assertInPlaceState(t, nums, gotNums)
+	}
+}

@@ -90,8 +90,9 @@ Go 语言与算法表达的自查见 [Go 面试与编码检查清单](go-intervi
 
 - 计划与勾选：根目录 [PLAN.md](../PLAN.md)。每完成一道题和每日复盘，就把对应 `[ ]` 改为 `[x]`。
 - 进度统计：`go run ./tools/progress` 或 VS Code 任务「工程: 查看刷题进度」。
-- 单题学习：先看 `README.md` 的题目描述，独立完成后再看「解题思路」「解法对比」「同型变体」。
-- 测试与调试：在 VS Code 运行「Go: 测试当前题目」「Go: 编译当前题目」，按 `F5` 调试当前题目测试。
+- 练习区：所有题目都在 [practice/README.md](../practice/README.md) 中按计划日索引。打开 `practice/dayNN/<题号-slug>/solution.go`，里面只有主接口的函数/类型签名和 TODO；同目录的 `solution_test.go` 已写好，写完即可验证，不会影响主工程测试。
+- 单题学习：先只读参考 `problems/` 中 README 的「题目描述（意译）」，独立完成后再看「解题思路」「解法对比」「同型变体」，并与参考 `solution.go` 对照。
+- 测试与调试：在 VS Code 运行「Go: 测试当前题目」「Go: 编译当前题目」，按 `F5` 调试当前题目测试；练习区全部练完后运行「练习: 全部练习测试」。
 - 重建索引：`go run ./tools/gencurriculum` 会保留你在 `PLAN.md` 里已有的勾选状态，不会把进度清零。
 
 ## 9. 常见误区

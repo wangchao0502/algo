@@ -35,7 +35,8 @@
 
 - 在 LeetCode 侧边栏打开题目后，编辑器代码上方会出现 `Test`、`Submit` 等 CodeLens；也可以使用命令面板中的 `LeetCode: Test Solution`、`LeetCode: Submit Solution`。测试与提交会把 `playground/leetcode-cn/<题号>/solution.go` 发送到力扣，属于在线操作。
 - `playground/` 有自己的 `go.mod`，因此主工程 `go test ./...` 不会编译扩展生成的模板。
-- 本工程 `problems/` 下的 70 道题是**本地学习版本**：每道题有独立讲解、多个解法和测试，函数包名统一为 `lcNNNN`。它不会自动同步到力扣题库编辑器；如果你要在力扣平台提交，请使用扩展拉取的 `playground` 文件，或手动把本地解法按力扣模板适配后提交。
+- `practice/dayNN/<题号-slug>/` 是你的**本地练习区**：`solution.go` 只有主接口签名和 TODO，`solution_test.go` 已写好；它也是独立 Go 模块，填自己的答案不会覆盖参考实现，也不会影响主工程测试。具体入口见 [practice/README.md](../practice/README.md)。
+- 本工程 `problems/` 下的 70 道题是**本地教材与参考答案**：每道题有独立讲解、多个解法和测试，函数包名统一为 `lcNNNN`。它不会自动同步到力扣题库编辑器；如果你要在力扣平台提交，请使用扩展拉取的 `playground` 文件，或手动把解法按力扣模板适配后提交。
 - 在线判题可能要求 `package main`、特定函数签名与输入输出处理；本地包 `lcNNNN` 是为离线测试设计的，不能直接原样粘贴到力扣提交框。
 - 在线 Test/Submit 会消耗力扣的提交记录并可能受平台频率限制；本工程不会自动提交。
 
@@ -78,9 +79,9 @@ go run ./tools/lcsync
 - 确认端点是中国站，且 Cookie 来自当前浏览器会话；Cookie 会过期，重新从浏览器复制即可。
 - 不要把 Cookie 写进 `settings.json`、`leetcode.json`、README 或聊天中。
 
-**插件拉取的文件和 `problems/` 里的参考实现是什么关系？**
+**插件拉取的文件、`practice/` 和 `problems/` 是什么关系？**
 
-- 二者独立。`problems/` 用于系统学习、本地测试和调试；`playground/` 用于在线判题。先完成本地学习题，再按需用插件在力扣平台提交。
+- 三者独立：`practice/` 用于自己填写和本地验证；`problems/` 用于阅读讲解、对照参考实现；`playground/` 用于扩展在线判题。先在 `practice/` 本地独立完成，再按需用插件在力扣平台提交。
 
 ## 6. 安全与隐私提醒
 

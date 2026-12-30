@@ -30,7 +30,7 @@ func main() {
 	requiredDocs := []string{
 		"README.md", "PLAN.md", "docs/study-guide.md", "docs/go-interview-checklist.md",
 		"docs/leetcode-integration.md", "docs/leetcode-profile.md", "docs/problem-index.md",
-		"docs/content-guide.md", ".vscode/extensions.json", ".vscode/settings.json",
+		"docs/content-guide.md", "practice/README.md", ".vscode/extensions.json", ".vscode/settings.json",
 		".vscode/tasks.json", ".vscode/launch.json",
 	}
 	for _, rel := range requiredDocs {

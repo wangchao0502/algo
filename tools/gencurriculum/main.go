@@ -1,4 +1,4 @@
-// gencurriculum 根据 curriculum.json 与 plan.json 生成题库索引、模块首页和 30 天计划。
+// gencurriculum 根据 curriculum.json 与 plan.json 生成题库索引、模块首页、30 天计划和练习区说明。
 package main
 
 import (
@@ -51,13 +51,16 @@ func main() {
 	if err := writeFile(filepath.Join(root, "docs", "problem-index.md"), renderIndex(c, p)); err != nil {
 		fail(err)
 	}
+	if err := writeFile(filepath.Join(root, "practice", "README.md"), renderPractice(c, p)); err != nil {
+		fail(err)
+	}
 	for _, m := range c.Modules {
 		path := filepath.Join(root, "problems", m.ID, "README.md")
 		if err := writeFile(path, renderModule(c, p, m)); err != nil {
 			fail(err)
 		}
 	}
-	fmt.Printf("已生成 PLAN.md、README.md、docs/problem-index.md 与 %d 个模块首页。\n", len(c.Modules))
+	fmt.Printf("已生成 PLAN.md、README.md、docs/problem-index.md、practice/README.md 与 %d 个模块首页。\n", len(c.Modules))
 }
 
 func renderPlan(c *repodata.Curriculum, p *repodata.Plan) string {
@@ -72,7 +75,7 @@ func renderPlan(c *repodata.Curriculum, p *repodata.Plan) string {
 	b.WriteString("> 适合：有开发经验、正在准备 Go 研发岗面试的工程师。每天建议投入 2–3 小时，周末保留模拟与复盘时间。\n")
 	b.WriteString("> 开始日期：____ 年 __ 月 __ 日　｜　计划完成日期：____ 年 __ 月 __ 日\n\n")
 	b.WriteString("## 怎么使用这份计划\n\n")
-	b.WriteString("1. **先做后看**：打开当天题目对应的 README，只读「题目描述（意译）」，先自己写 `solution.go` 与测试；卡住 20–25 分钟再看讲解和参考实现。\n")
+	b.WriteString("1. **先做后看**：在 `practice/` 找到当天题目目录，打开 `practice/dayNN/<题号-slug>/solution.go` 的函数/类型骨架和 TODO 写实现，同目录的 `solution_test.go` 已准备好。读题只看参考 README 的「题目描述（意译）」，卡住 20–25 分钟再看讲解和参考实现。\n")
 	b.WriteString("2. **以能独立复现为准**：看懂不算完成。能在不看题解的情况下写出主解法、说出复杂度和正确性理由，再勾选题目。\n")
 	b.WriteString("3. **每天留下输出**：至少口述或写下「关键观察 → 状态/模板 → 易错点」三句话，并在复盘任务中记录错因。\n")
 	b.WriteString("4. **勾选方式**：把对应行的 `[ ]` 改成 `[x]`。计划、题目、每日打卡都分开计数，完成一项就勾一项。\n")
@@ -161,6 +164,38 @@ func renderModule(c *repodata.Curriculum, p *repodata.Plan, m repodata.Module) s
 	return b.String()
 }
 
+func practiceDir(q repodata.Problem, day int) string {
+	return fmt.Sprintf("day%02d/%04d-%s", day, q.ID, q.Slug)
+}
+
+func renderPractice(c *repodata.Curriculum, p *repodata.Plan) string {
+	var b strings.Builder
+	b.WriteString("# 练习区：在这里写你的解答\n\n")
+	b.WriteString("> `practice/` 是你自己的答题区；[题目总索引](../docs/problem-index.md) 指向的 `problems/` 是教材与参考答案；`playground/` 是力扣扩展在线拉题区。练习区是独立 Go 模块 `algo-practice`，未完成的 TODO 不会影响主工程 `go test ./...`。\n\n")
+	b.WriteString("## 三步开始\n\n")
+	b.WriteString("1. 打开 [30 天计划](../PLAN.md)，找到当天的题目。\n")
+	b.WriteString("2. 进入 `practice/dayNN/<题号-slug>/`，打开 [示例：两数之和的练习模板](day01/0001-two-sum/solution.go)。`solution.go` 里只有函数/类型签名和 `TODO`；把自己的实现写在 TODO 处。\n")
+	b.WriteString("3. 保持当前文件在编辑器里，按 `Ctrl+Shift+P` → `Tasks: Run Task` → 「Go: 测试当前题目」；或在题目目录终端运行 `go test -v -count=1 .`。测试通过后再回到 PLAN 勾选。\n\n")
+	b.WriteString("## 练习规则\n\n")
+	b.WriteString("- 每道题的 `solution.go` 是独立包（`package practice`），模板只保留主接口。只修改函数/方法体；需要字段、私有类型或辅助函数时自行添加，不要改包名。\n")
+	b.WriteString("- `solution_test.go` 已写好，只测试主接口；不要修改测试断言来“通过”。如果确认测试本身有误，再修测试并在提交说明里写明原因。\n")
+	b.WriteString("- 链表/树的 `ListNode`、`TreeNode` 已在模板中给出；LRU、最小栈、中位数、前缀和等设计题的结构体是空的，需要你自己补字段。\n")
+	b.WriteString("- 初始测试会因 `panic(\"TODO: ...\")` 失败，这是预期行为。卡住 20–25 分钟后，才点开「做完再看的参考」阅读讲解和参考实现。\n")
+	b.WriteString("- 一次运行全部练习：在 VS Code 运行任务「练习: 全部练习测试」，或在 `practice` 目录执行 `go test -count=1 ./...`。未完成的题会失败；全部完成后应全部通过。\n")
+	b.WriteString("- 主工程的「Go: 全部测试」只验证参考实现和工具，不包含练习区；练习区用上一条命令单独验证。\n\n")
+	b.WriteString("## 按天索引\n\n")
+	b.WriteString("| 计划日 | 当日主题 | 练习入口 | 做完再看的参考 |\n| --- | --- | --- | --- |\n")
+	for _, d := range p.Days {
+		for _, id := range d.Problems {
+			q := problemByID(c, id)
+			fmt.Fprintf(&b, "| Day %d | %s | [%d. %s](%s/solution.go) | [题解](../%s) |\n",
+				d.Day, d.Theme, q.ID, q.Title, practiceDir(q, d.Day), repodata.ReadmePath(q))
+		}
+	}
+	b.WriteString("\n> Day 27–30 没有新题，用于错题重做与模拟面试，具体安排见 [PLAN.md](../PLAN.md)。每道题只出现一次，题目顺序与 30 天计划一致。\n")
+	return b.String()
+}
+
 func renderRoot(c *repodata.Curriculum, p *repodata.Plan) string {
 	var b strings.Builder
 	dcounts := repodata.DifficultyCounts(c.Problems)
@@ -171,9 +206,9 @@ func renderRoot(c *repodata.Curriculum, p *repodata.Plan) string {
 	b.WriteString("> 题目清单参考公开高频题型与常见面试考点整理，不代表字节跳动官方题库，也不承诺押题命中。题目版权归力扣及原作者所有；这里的题面为意译概述，讲解、代码与测试为本工程原创。\n\n")
 	b.WriteString("## 从这里开始\n\n")
 	b.WriteString("1. 打开 [30 天刷题计划](PLAN.md)，在每完成一项后把 `[ ]` 改成 `[x]`。\n")
-	b.WriteString("2. 在 [题目总索引](docs/problem-index.md) 找到当天的题，先只读题目描述，自己写代码和测试。\n")
-	b.WriteString("3. 在 VS Code 中按 `Ctrl+Shift+P` → `Tasks: Run Task`，运行「Go: 测试当前题目」或「Go: 全部测试」。\n")
-	b.WriteString("4. 卡住时再读该题的 `README.md`，对比多种解法和易错点；最后不看题解独立复现。\n")
+	b.WriteString("2. 按计划日的安排进入 [练习区](practice/README.md)：在 `practice/dayNN/<题号-slug>/solution.go` 里只有函数/类型签名和 TODO，直接填写自己的实现；同目录的 `solution_test.go` 已经准备好。\n")
+	b.WriteString("3. 在 VS Code 中按 `Ctrl+Shift+P` → `Tasks: Run Task`，运行「Go: 测试当前题目」验证你的实现；全部练完后可运行「练习: 全部练习测试」。\n")
+	b.WriteString("4. 卡住或做完后，再读 [题目总索引](docs/problem-index.md) 对应题目 README，对比多种解法和易错点；最后不看题解独立复现。\n")
 	b.WriteString("5. 用「工程: 查看刷题进度」或 `go run ./tools/progress` 查看本计划的完成情况。\n\n")
 	b.WriteString("## 题目地图\n\n")
 	b.WriteString("| 模块 | 题量 | 简单 / 中等 / 困难 | 入口 |\n| --- | ---: | --- | --- |\n")
@@ -200,6 +235,12 @@ func renderRoot(c *repodata.Curriculum, p *repodata.Plan) string {
 	b.WriteString("│   │       ├── README.md         # 题目讲解、多解法与变体\n")
 	b.WriteString("│   │       ├── solution.go       # 可编译的 Go 参考实现\n")
 	b.WriteString("│   │       └── solution_test.go  # 表驱动测试与边界测试\n")
+	b.WriteString("├── practice/                     # 你自己的答题区（独立 Go 模块 algo-practice）\n")
+	b.WriteString("│   ├── go.mod\n")
+	b.WriteString("│   ├── README.md                 # 练习说明与按天索引\n")
+	b.WriteString("│   └── dayNN/<题号-slug>/\n")
+	b.WriteString("│       ├── solution.go           # 只有函数/类型签名与 TODO\n")
+	b.WriteString("│       └── solution_test.go      # 已准备好的验证测试（只测主接口）\n")
 	b.WriteString("├── docs/\n")
 	b.WriteString("│   ├── study-guide.md            # 刷题方法与复盘模板\n")
 	b.WriteString("│   ├── go-interview-checklist.md # Go 面试与编码表达检查清单\n")
@@ -227,6 +268,8 @@ func renderRoot(c *repodata.Curriculum, p *repodata.Plan) string {
 	b.WriteString("go test -count=1 ./...\n\n")
 	b.WriteString("# 只测某道题（在题目目录执行，或在 VS Code 中直接运行任务）\n")
 	b.WriteString("go test -v -count=1 .\n\n")
+	b.WriteString("# 练习区全部测试（在 practice 独立模块执行；未完成的 TODO 会失败）\n")
+	b.WriteString("Push-Location practice; go test -count=1 ./...; Pop-Location\n\n")
 	b.WriteString("# 静态检查与工程校验\n")
 	b.WriteString("go vet ./...\n")
 	b.WriteString("go run ./tools/verify\n\n")
@@ -238,10 +281,11 @@ func renderRoot(c *repodata.Curriculum, p *repodata.Plan) string {
 	b.WriteString("go run ./tools/lcsync\n")
 	b.WriteString("```\n\n")
 	b.WriteString("## VS Code 工作流\n\n")
-	b.WriteString("- 打开任意题目的 `solution.go` 或 `solution_test.go`，按 `Ctrl+Shift+P` → `Tasks: Run Task`：\n")
+	b.WriteString("- 打开 `practice/dayNN/.../solution.go`（自己的练习）或 `problems/.../solution.go`（参考），按 `Ctrl+Shift+P` → `Tasks: Run Task`：\n")
 	b.WriteString("  - 「Go: 测试当前题目」：运行当前题目目录下全部测试（详细输出）。\n")
 	b.WriteString("  - 「Go: 编译当前题目」：只编译测试、不执行用例，用来快速检查语法和类型。\n")
 	b.WriteString("  - 「Go: 全部测试」：运行全仓库测试，提交前回归。\n")
+	b.WriteString("  - 「练习: 全部练习测试」：在 `practice/` 独立模块运行全部练习测试；全部完成后应通过。\n")
 	b.WriteString("  - 「Go: 静态检查」：运行 `go vet ./...`。\n")
 	b.WriteString("  - 「工程: 校验题库与计划」/「工程: 查看刷题进度」/「工程: 同步力扣账号数据」：维护与进度工具。\n")
 	b.WriteString("- 调试：打开测试文件，在左侧行号旁打断点，选择「调试当前题目测试」配置后按 `F5`。\n")
