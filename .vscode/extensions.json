@@ -1,0 +1,13 @@
+{
+  "recommendations": [
+    "golang.go",
+    "leetcode.vscode-leetcode"
+  ],
+  "unwantedRecommendations": [
+    "github.copilot",
+    "github.copilot-chat",
+    "continue.continue",
+    "tabnine.tabnine-vscode",
+    "amazonwebservices.amazon-q-vscode"
+  ]
+}

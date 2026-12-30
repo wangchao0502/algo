@@ -1,0 +1,66 @@
+{
+  "go.goroot": "C:\\Users\\Raphael\\Tools\\go",
+  "go.alternateTools": {
+    "go": "C:\\Users\\Raphael\\Tools\\go\\bin\\go.exe",
+    "gopls": "C:\\Users\\Raphael\\go\\bin\\gopls.exe",
+    "dlv": "C:\\Users\\Raphael\\go\\bin\\dlv.exe"
+  },
+  "go.useLanguageServer": true,
+  "go.formatTool": "default",
+  "go.toolsManagement.autoUpdate": true,
+  "go.testFlags": [
+    "-count=1"
+  ],
+  "go.testTimeout": "60s",
+  "go.coverOnSingleTest": true,
+  "go.inlayHints.parameterNames": true,
+  "go.inlayHints.compositeLiteralFields": true,
+  "go.toolsEnvVars": {
+    "GOPATH": "C:\\Users\\Raphael\\go",
+    "GOPROXY": "https://proxy.golang.org,direct"
+  },
+  "terminal.integrated.env.windows": {
+    "Path": "C:\\Users\\Raphael\\Tools\\go\\bin;C:\\Users\\Raphael\\go\\bin;${env:Path}",
+    "GOPATH": "C:\\Users\\Raphael\\go",
+    "GOPROXY": "https://proxy.golang.org,direct"
+  },
+  "terminal.integrated.defaultProfile.windows": "PowerShell",
+  "[go]": {
+    "editor.defaultFormatter": "golang.go",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    }
+  },
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    "editor.formatOnSave": false
+  },
+  "files.encoding": "utf8",
+  "explorer.sortOrder": "type",
+  "leetcode.endpoint": "leetcode-cn",
+  "leetcode.defaultLanguage": "golang",
+  "leetcode.workspaceFolder": "D:\\projects\\algo\\playground\\leetcode-cn",
+  "leetcode.nodePath": "C:\\Program Files\\nodejs\\node.exe",
+  "leetcode.useEndpointTranslation": true,
+  "leetcode.enableStatusBar": true,
+  "leetcode.allowReportData": false,
+  "leetcode.filePath": {
+    "default": {
+      "folder": "${id}",
+      "filename": "${id}.${kebab-case-name}.${ext}"
+    },
+    "golang": {
+      "folder": "${id}",
+      "filename": "solution.${ext}"
+    }
+  },
+  "github.copilot.enable": {
+    "*": false,
+    "plaintext": false,
+    "markdown": false,
+    "scminput": false
+  },
+  "github.copilot.nextEditSuggestions.enabled": false,
+  "chat.disableAIfeatures": true
+}

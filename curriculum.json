@@ -1,0 +1,309 @@
+{
+  "modules": [
+    {
+      "id": "01-array-two-pointers",
+      "title": "数组与双指针",
+      "subtitle": "用状态压缩把 O(n²) 降到 O(n)",
+      "intro": "数组题的第一反应不应是嵌套循环，而是先问：暴力枚举在重复计算什么？双指针通过单调移动左右边界省掉一整类不可能的候选；哈希表用空间换时间，把“找另一个数”变成 O(1) 查询。接雨水则进一步要求按列拆分贡献，并用栈或双指针消除重复扫描。",
+      "corePatterns": [
+        "对撞指针：有序性让一端移动后可以永久排除一组答案（三数之和、盛水容器）。",
+        "快慢指针：读写指针维护“已处理区间”和“待处理区间”（移动零）。",
+        "按列拆贡献 + 前后缀最大值：每列能接的水由左右最高柱子的较小值决定（接雨水）。"
+      ],
+      "pitfalls": [
+        "三数之和去重时，要同时处理外层固定值和内层命中后的重复值，不能只在移动时跳过。",
+        "双指针移动的依据必须能证明不会漏解；不要凭感觉移动较小的一侧。",
+        "数组题先写清下标含义和循环不变量，再写代码。"
+      ]
+    },
+    {
+      "id": "02-hash-table",
+      "title": "哈希表与前缀思想",
+      "subtitle": "把“是否出现过 / 出现了几次”变成常数时间查询",
+      "intro": "哈希表适合处理存在性、频次和配对问题。更进一步，前缀和与哈希表结合，可以把“连续子数组满足某条件”转化为“两个前缀状态是否相等或相差固定值”。缺失的第一个正数则展示了原地哈希：用数组下标本身充当哈希桶。",
+      "corePatterns": [
+        "计数哈希：按键聚合频次或分组（字母异位词分组）。",
+        "从集合起点扩展：只从 x-1 不存在的位置开始数连续长度，保证整体 O(n)（最长连续序列）。",
+        "前缀和 + 哈希：边走边查补数，先查再存以处理 k=0 等边界（和为 K 的子数组）。",
+        "原地哈希：把值 x 放到下标 x-1，最终第一个 nums[i] != i+1 的位置就是答案（缺失的第一个正数）。"
+      ],
+      "pitfalls": [
+        "Go 中字符串/切片不能直接作为 map 的 key，分组前要构造可比较的键。",
+        "和为 K 的子数组初始要放入 {0: 1}，并先检查再累加当前前缀，避免 k=0 时把当前下标误当历史下标。",
+        "哈希表平均 O(1)，但要有序时仍需排序，或换成前缀最大值等其他结构。"
+      ]
+    },
+    {
+      "id": "03-sliding-window",
+      "title": "滑动窗口与单调队列",
+      "subtitle": "连续子数组 / 子串的利器",
+      "intro": "滑动窗口的本质是维护一个连续区间，并让左右指针都只前进不回退。它成立的前提是：窗口扩大或缩小时，约束具有单调性。定长窗口用计数数组即可，变长窗口要明确“何时收缩、何时记录”。窗口最大值是特殊的一类，需要单调队列替代重复扫描。",
+      "corePatterns": [
+        "变长窗口：右指针扩张，条件被破坏时左指针收缩到再次合法（无重复子串、最小覆盖子串）。",
+        "定长窗口：区间长度固定，进入一个字符、离开一个字符，实时维护差异计数（字母异位词、滑动窗口最大值）。",
+        "滑动窗口最大值：单调递减队列保存候选下标，队首永远是窗口内最大值。"
+      ],
+      "pitfalls": [
+        "最小覆盖子串要区分“种类数满足”和“次数满足”，用 formed / required 或有效计数。",
+        "窗口收缩后不要漏记答案；最短长度应在每次收缩到合法时更新。",
+        "单调队列存的是下标，出队前先检查队首是否滑出窗口。"
+      ]
+    },
+    {
+      "id": "04-linked-list",
+      "title": "链表",
+      "subtitle": "指针改写与虚拟头结点",
+      "intro": "链表题的核心是画图并明确每条指针的修改顺序。虚拟头结点可以消除头结点特判；快慢指针用于找中点、判环和定位入口；递归可以优雅地处理 K 个一组翻转。LRU 缓存则把哈希表和双向链表组合起来，是设计类题的高频模板。",
+      "corePatterns": [
+        "反转链表：迭代版用 prev / cur / next 三指针；递归版先翻转后缀再改当前指针。",
+        "快慢指针：Floyd 判环；相遇后一个指针从头出发，再次相遇即入环点。",
+        "虚拟头结点 + 原地反转：反转链表 II 和 K 个一组都先用 dummy 简化边界。",
+        "设计题：LRU 用 map 定位节点 + 双向链表维护最近使用顺序，get 和 put 都是 O(1)。"
+      ],
+      "pitfalls": [
+        "修改指针前先保存后继，否则链表会断。",
+        "递归反转（尤其是 K 个一组）要写清返回值代表哪一段的新头，别丢尾指针。",
+        "LRU 的 Put 要同时处理 key 已存在、容量为 1、新插入导致淘汰三种情况。"
+      ]
+    },
+    {
+      "id": "05-stack-and-queue",
+      "title": "栈与单调栈",
+      "subtitle": "后进先出结构与“下一个更大元素”",
+      "intro": "栈适合处理括号匹配、嵌套结构和可以延迟决策的问题。单调栈维护一个有序的候选集合：当新元素破坏了单调性，就意味着栈顶元素的答案已经确定。最小栈和字符串解码是设计型模板，柱状图中的最大矩形则是单调栈的综合应用。",
+      "corePatterns": [
+        "括号匹配：遇到左括号入栈，右括号与栈顶配对；栈空或最终非空都不合法。",
+        "最小栈：辅助栈同步记录当前最小值；或保存“与当前最小值的差值”。",
+        "字符串解码：数字栈 + 字符串栈，遇到 ] 时弹出一层并拼回去。",
+        "单调栈：每日温度找下一个更大值；柱状图在每个柱子作为最小值时向左右扩展。"
+      ],
+      "pitfalls": [
+        "单调栈存储下标而非值，才能计算距离和宽度。",
+        "柱状图前后补 0 作为哨兵，能让所有柱子都完成出栈结算。",
+        "解码题中多位数字要累积，而不是遇到数字立即入栈。"
+      ]
+    },
+    {
+      "id": "06-binary-search",
+      "title": "二分查找",
+      "subtitle": "在单调性 / 可排除性上做文章",
+      "intro": "二分的本质不是“数组有序”，而是每次能排除掉一部分候选区间。写法上最容易出错的是循环不变量和区间开闭。旋转数组要判断哪一半有序；二分答案（如寻找最小值、第 K 小）则把判定问题变成单调函数。",
+      "corePatterns": [
+        "闭区间模板：lo <= hi，mid 命中即返回，未命中时 lo = mid + 1 或 hi = mid - 1。",
+        "左闭右开模板：分成 [lo, mid) 与 [mid, hi)，循环条件 lo < hi，注意死循环。",
+        "旋转数组：总有一半是有序的，根据 nums[0] 或端点值与 target 的关系排除一半。",
+        "二分答案：对答案空间二分，用 O(n) 的 check 判定可行性。"
+      ],
+      "pitfalls": [
+        "mid = lo + (hi - lo) / 2，避免整数溢出并保证循环推进。",
+        "有重复元素或非严格单调时，要写出严格的排除依据。",
+        "边界答案（首位、末位、插入到末尾）要在测试中覆盖。"
+      ]
+    },
+    {
+      "id": "07-binary-tree",
+      "title": "二叉树与搜索树",
+      "subtitle": "递归三要素与遍历的迭代实现",
+      "intro": "二叉树题先确定遍历方式：前序适合自顶向下传信息，后序适合自底向上汇总，中序天然服务于 BST 的有序性，层序用队列。每道题都要写清递归函数的返回值、终止条件和单层逻辑。迭代写法则能展示对栈和队列的掌握。",
+      "corePatterns": [
+        "递归三要素：返回值语义、终止条件、当前节点要做什么。",
+        "自顶向下 vs 自底向上：验证 BST 传上下界；最大路径和、LCA 依靠子节点返回值。",
+        "遍历序列还原：前序定根，中序分左右，递归建树（或迭代建树）。",
+        "中序遍历：递归、显式栈、Morris 三种写法体现对树结构的理解。"
+      ],
+      "pitfalls": [
+        "验证 BST 不能只比较父子节点，要用值域上下界或中序严格递增。",
+        "最大路径和的负贡献要舍去（与 0 取较大值），但答案可能为负，不能把初始值设成 0。",
+        "迭代中序的循环条件是 cur != nil || len(stack) > 0。"
+      ]
+    },
+    {
+      "id": "08-graph-search",
+      "title": "图论基础：搜索、拓扑与连通性",
+      "subtitle": "BFS、DFS、并查集与 DAG 判环",
+      "intro": "网格题把上下左右看成隐式图；课程表是有向图拓扑排序；省份数量是连通分量。先想清楚是否需要 visited、入度或并查集，再动手。BFS 适合无权最短距离和分层扩散，DFS 适合连通性遍历，拓扑排序和并查集则适合有依赖/连通关系的问题。",
+      "corePatterns": [
+        "网格 DFS/BFS：visited 可以原地修改网格，上下左右四个方向；注意不要越界。",
+        "多源 BFS：把所有源点同时入队，按层扩散（腐烂的橘子）。",
+        "拓扑排序：计算入度，队列维护入度为 0 的节点，最终计数判断是否有环（课程表）。",
+        "并查集：路径压缩 + 按秩合并，统计连通分量个数（省份数量）。",
+        "BFS 最短路径：单词接龙按层扩展，第一次遇到目标时的层数就是最短长度。"
+      ],
+      "pitfalls": [
+        "DFS 递归可能很深，网格题或用显式栈或 BFS 规避栈溢出。",
+        "不要忘记统计初始已腐烂橘子数量，并处理“无法到达”返回 -1。",
+        "并查集查找要写路径压缩，否则极端数据会退化。"
+      ]
+    },
+    {
+      "id": "09-backtracking",
+      "title": "回溯与搜索剪枝",
+      "subtitle": "决策树、选择与撤销选择",
+      "intro": "回溯是在决策树上做深度优先搜索：每到一个节点，记录选择，递归进入下一层，再撤销选择。写回溯题时先画决策树，再决定用“子集树”还是“排列树”，哪些分支需要跳过，哪些状态可以提前剪掉。",
+      "corePatterns": [
+        "子集树：每个元素选或不选，递归参数带 start；结果在每个节点收集（子集、组合总和）。",
+        "排列树：顺序重要，用 used 数组或“原地交换”做选择（全排列）。",
+        "合法性剪枝：括号生成、N 皇后在进入递归前就检查约束。",
+        "路径搜索：单词搜索用原地修改 + 事后恢复标记，注意首尾字符的边界处理。"
+      ],
+      "pitfalls": [
+        "切片是引用类型：收集结果时必须拷贝，否则后续修改会污染已保存的答案。",
+        "组合问题要按固定顺序搜索，用 start 避免重复；排列问题才考虑所有位置。",
+        "剪枝前先把递归出口和不合法分支写在最前面，逻辑顺序影响正确性。"
+      ]
+    },
+    {
+      "id": "10-dynamic-programming",
+      "title": "动态规划",
+      "subtitle": "状态定义、转移方程与空间压缩",
+      "intro": "动态规划不是死记题解，而是回答三个问题：状态表示什么？状态之间如何转移？边界是什么？写题解时先写暴力递归，再观察重复子问题，加上记忆化，最后改成自底向上的表格。很多题还能压缩到 O(1) 或 O(n) 空间。",
+      "corePatterns": [
+        "线性 DP：当前状态只依赖前一个或前两个状态（爬楼梯、打家劫舍、股票）。",
+        "背包模型：完全背包与 0-1 背包的区别在于遍历顺序（零钱兑换）。",
+        "子序列 DP：dp[i] 以第 i 个元素结尾；LIS 可用贪心 + 二分优化到 O(n log n)。",
+        "双序列 DP：编辑距离与最长公共子序列都用二维表格，注意空串边界初始化。"
+      ],
+      "pitfalls": [
+        "状态定义要包含“以谁结尾 / 前 i 个元素”，否则转移会漏掉约束。",
+        "初始化要考虑下标 0 的哨兵行/列，以及整数溢出风险。",
+        "空间压缩时遍历方向很关键；若需要上一行多列，压缩后可能丢状态。"
+      ]
+    },
+    {
+      "id": "11-greedy",
+      "title": "贪心算法",
+      "subtitle": "局部最优如何推出全局最优",
+      "intro": "贪心题的难点不在实现，而在证明。常见策略包括：每一步取当前能到达的最远位置、按右端点排序选尽量多的不重叠区间、扫描维护当前区间的边界。写题解时一定要说清贪心选择为什么不会让最优解变差。",
+      "corePatterns": [
+        "覆盖范围：维护当前能跳到的最远位置，必要时再跳一次（跳跃游戏 I/II）。",
+        "排序后选择：按右端点升序选最早结束的区间，最大化不重叠数量（无重叠区间）。",
+        "边界合并：记录每个字符最后出现的位置，到达边界时切分（划分字母区间）。",
+        "相邻约束：从左到右满足递增需求，再从右到左补齐，避免一次遍历无法兼顾两侧（分发糖果）。"
+      ],
+      "pitfalls": [
+        "贪心策略需要证明，不要只背结论；反例能帮助判断策略是否成立。",
+        "跳跃游戏 II 中“当前步可到边界”和“下一步可到最远”要分清。",
+        "分发糖果中相邻分数线不同，相等时不需要额外糖果，但要正确处理。"
+      ]
+    },
+    {
+      "id": "12-heap-top-k",
+      "title": "堆与 Top K",
+      "subtitle": "优先级队列、流式数据与多路归并",
+      "intro": "堆适合维护动态集合的最大/最小值，以及 Top K 和流式中位数。Go 的标准库提供 container/heap，需要实现 Len/Less/Swap/Push/Pop。写题时先确定堆里存什么、比较规则、容量上限，以及为什么堆大小能保持 O(k)。",
+      "corePatterns": [
+        "大小为 K 的小根堆：维护最大的 K 个元素，堆顶是第 K 大；时间 O(n log k)。",
+        "频率哈希 + 堆：先统计频率，再用堆选前 K 个高频元素。",
+        "多路归并：K 个有序链表用最小堆取最小值，弹出后压入下一个节点（合并 K 个升序链表）。",
+        "对顶堆：大根堆放较小的一半，小根堆放较大的一半，保持大小差不超过 1（数据流的中位数）。"
+      ],
+      "pitfalls": [
+        "Go 的 heap.Interface 需要正确实现 Push/Pop 的指针接收者和类型断言。",
+        "选择小根堆还是大根堆，取决于要保留的是“最大的 K 个”还是“最小的 K 个”。",
+        "对顶堆插入后要平衡，并注意奇数/偶数长度下中位数的取法。"
+      ]
+    },
+    {
+      "id": "13-prefix-sum-bit",
+      "title": "前缀和、差分与位运算",
+      "subtitle": "区间查询的预处理与二进制技巧",
+      "intro": "前缀和把多次区间求和从 O(n) 降到 O(1)，二维前缀和用容斥公式；除自身以外数组的乘积是“前后缀分解”的典型。位运算部分要掌握异或的消去律和消除最低位的 1，这些技巧在面试中常作为效率优化出现。",
+      "corePatterns": [
+        "一维前缀和：pre[i+1] = pre[i] + nums[i]，区间 [l, r] 的和为 pre[r+1] - pre[l]。",
+        "二维前缀和：S[i+1][j+1] = S[i][j+1] + S[i+1][j] - S[i][j] + matrix[i][j]。",
+        "前后缀分解：答案 = 左侧乘积 × 右侧乘积，先从左到右、再从右到左。",
+        "异或：a ^ a = 0，a ^ 0 = a；只出现一次的数字可以全部异或。",
+        "lowbit：x & -x 取出最低位的 1；dp[i] = dp[i>>1] + (i&1) 或 dp[i] = dp[i&(i-1)] + 1。"
+      ],
+      "pitfalls": [
+        "前缀和数组长度是 n+1，避免 l=0 时越界。",
+        "二维容斥容易漏加右下角；用 1-based 下标可以简化边界。",
+        "Go 的 int 位宽依赖平台，做位运算题时按 32 位范围理解题意，注意 uint32 转换。"
+      ]
+    }
+  ],
+  "problems": [
+    {"id": 1, "title": "两数之和", "slug": "two-sum", "difficulty": "简单", "level": "Easy", "module": "01-array-two-pointers", "tags": ["数组", "哈希表"]},
+    {"id": 11, "title": "盛最多水的容器", "slug": "container-with-most-water", "difficulty": "中等", "level": "Medium", "module": "01-array-two-pointers", "tags": ["数组", "双指针", "贪心"]},
+    {"id": 15, "title": "三数之和", "slug": "3sum", "difficulty": "中等", "level": "Medium", "module": "01-array-two-pointers", "tags": ["数组", "双指针", "排序"]},
+    {"id": 42, "title": "接雨水", "slug": "trapping-rain-water", "difficulty": "困难", "level": "Hard", "module": "01-array-two-pointers", "tags": ["数组", "双指针", "单调栈"]},
+    {"id": 283, "title": "移动零", "slug": "move-zeroes", "difficulty": "简单", "level": "Easy", "module": "01-array-two-pointers", "tags": ["数组", "双指针"]},
+
+    {"id": 49, "title": "字母异位词分组", "slug": "group-anagrams", "difficulty": "中等", "level": "Medium", "module": "02-hash-table", "tags": ["哈希表", "字符串", "排序"]},
+    {"id": 128, "title": "最长连续序列", "slug": "longest-consecutive-sequence", "difficulty": "中等", "level": "Medium", "module": "02-hash-table", "tags": ["哈希表", "数组"]},
+    {"id": 560, "title": "和为 K 的子数组", "slug": "subarray-sum-equals-k", "difficulty": "中等", "level": "Medium", "module": "02-hash-table", "tags": ["哈希表", "前缀和", "数组"]},
+    {"id": 41, "title": "缺失的第一个正数", "slug": "first-missing-positive", "difficulty": "困难", "level": "Hard", "module": "02-hash-table", "tags": ["数组", "原地哈希"]},
+
+    {"id": 3, "title": "无重复字符的最长子串", "slug": "longest-substring-without-repeating-characters", "difficulty": "中等", "level": "Medium", "module": "03-sliding-window", "tags": ["哈希表", "字符串", "滑动窗口"]},
+    {"id": 76, "title": "最小覆盖子串", "slug": "minimum-window-substring", "difficulty": "困难", "level": "Hard", "module": "03-sliding-window", "tags": ["哈希表", "字符串", "滑动窗口"]},
+    {"id": 209, "title": "长度最小的子数组", "slug": "minimum-size-subarray-sum", "difficulty": "中等", "level": "Medium", "module": "03-sliding-window", "tags": ["数组", "滑动窗口", "前缀和"]},
+    {"id": 438, "title": "找到字符串中所有字母异位词", "slug": "find-all-anagrams-in-a-string", "difficulty": "中等", "level": "Medium", "module": "03-sliding-window", "tags": ["哈希表", "字符串", "滑动窗口"]},
+    {"id": 239, "title": "滑动窗口最大值", "slug": "sliding-window-maximum", "difficulty": "困难", "level": "Hard", "module": "03-sliding-window", "tags": ["数组", "单调队列", "滑动窗口"]},
+
+    {"id": 21, "title": "合并两个有序链表", "slug": "merge-two-sorted-lists", "difficulty": "简单", "level": "Easy", "module": "04-linked-list", "tags": ["链表", "递归"]},
+    {"id": 25, "title": "K 个一组翻转链表", "slug": "reverse-nodes-in-k-group", "difficulty": "困难", "level": "Hard", "module": "04-linked-list", "tags": ["链表", "递归"]},
+    {"id": 92, "title": "反转链表 II", "slug": "reverse-linked-list-ii", "difficulty": "中等", "level": "Medium", "module": "04-linked-list", "tags": ["链表"]},
+    {"id": 141, "title": "环形链表", "slug": "linked-list-cycle", "difficulty": "简单", "level": "Easy", "module": "04-linked-list", "tags": ["链表", "哈希表", "双指针"]},
+    {"id": 142, "title": "环形链表 II", "slug": "linked-list-cycle-ii", "difficulty": "中等", "level": "Medium", "module": "04-linked-list", "tags": ["链表", "哈希表", "双指针"]},
+    {"id": 146, "title": "LRU 缓存", "slug": "lru-cache", "difficulty": "中等", "level": "Medium", "module": "04-linked-list", "tags": ["设计", "哈希表", "链表", "双向链表"]},
+    {"id": 206, "title": "反转链表", "slug": "reverse-linked-list", "difficulty": "简单", "level": "Easy", "module": "04-linked-list", "tags": ["链表", "递归"]},
+
+    {"id": 20, "title": "有效的括号", "slug": "valid-parentheses", "difficulty": "简单", "level": "Easy", "module": "05-stack-and-queue", "tags": ["栈", "字符串"]},
+    {"id": 84, "title": "柱状图中最大的矩形", "slug": "largest-rectangle-in-histogram", "difficulty": "困难", "level": "Hard", "module": "05-stack-and-queue", "tags": ["栈", "数组", "单调栈"]},
+    {"id": 155, "title": "最小栈", "slug": "min-stack", "difficulty": "中等", "level": "Medium", "module": "05-stack-and-queue", "tags": ["设计", "栈"]},
+    {"id": 394, "title": "字符串解码", "slug": "decode-string", "difficulty": "中等", "level": "Medium", "module": "05-stack-and-queue", "tags": ["栈", "字符串", "递归"]},
+    {"id": 739, "title": "每日温度", "slug": "daily-temperatures", "difficulty": "中等", "level": "Medium", "module": "05-stack-and-queue", "tags": ["栈", "数组", "单调栈"]},
+
+    {"id": 4, "title": "寻找两个正序数组的中位数", "slug": "median-of-two-sorted-arrays", "difficulty": "困难", "level": "Hard", "module": "06-binary-search", "tags": ["数组", "二分查找", "分治"]},
+    {"id": 33, "title": "搜索旋转排序数组", "slug": "search-in-rotated-sorted-array", "difficulty": "中等", "level": "Medium", "module": "06-binary-search", "tags": ["数组", "二分查找"]},
+    {"id": 34, "title": "在排序数组中查找元素的第一个和最后一个位置", "slug": "find-first-and-last-position-of-element-in-sorted-array", "difficulty": "中等", "level": "Medium", "module": "06-binary-search", "tags": ["数组", "二分查找"]},
+    {"id": 35, "title": "搜索插入位置", "slug": "search-insert-position", "difficulty": "简单", "level": "Easy", "module": "06-binary-search", "tags": ["数组", "二分查找"]},
+    {"id": 153, "title": "寻找旋转排序数组中的最小值", "slug": "find-minimum-in-rotated-sorted-array", "difficulty": "中等", "level": "Medium", "module": "06-binary-search", "tags": ["数组", "二分查找"]},
+    {"id": 704, "title": "二分查找", "slug": "binary-search", "difficulty": "简单", "level": "Easy", "module": "06-binary-search", "tags": ["数组", "二分查找"]},
+
+    {"id": 94, "title": "二叉树的中序遍历", "slug": "binary-tree-inorder-traversal", "difficulty": "简单", "level": "Easy", "module": "07-binary-tree", "tags": ["树", "深度优先搜索", "栈", "二叉树"]},
+    {"id": 98, "title": "验证二叉搜索树", "slug": "validate-binary-search-tree", "difficulty": "中等", "level": "Medium", "module": "07-binary-tree", "tags": ["树", "深度优先搜索", "二叉搜索树"]},
+    {"id": 102, "title": "二叉树的层序遍历", "slug": "binary-tree-level-order-traversal", "difficulty": "中等", "level": "Medium", "module": "07-binary-tree", "tags": ["树", "广度优先搜索", "二叉树"]},
+    {"id": 105, "title": "从前序与中序遍历序列构造二叉树", "slug": "construct-binary-tree-from-preorder-and-inorder-traversal", "difficulty": "中等", "level": "Medium", "module": "07-binary-tree", "tags": ["树", "数组", "哈希表", "分治", "二叉树"]},
+    {"id": 124, "title": "二叉树中的最大路径和", "slug": "binary-tree-maximum-path-sum", "difficulty": "困难", "level": "Hard", "module": "07-binary-tree", "tags": ["树", "深度优先搜索", "动态规划", "二叉树"]},
+    {"id": 236, "title": "二叉树的最近公共祖先", "slug": "lowest-common-ancestor-of-a-binary-tree", "difficulty": "中等", "level": "Medium", "module": "07-binary-tree", "tags": ["树", "深度优先搜索", "二叉树"]},
+
+    {"id": 127, "title": "单词接龙", "slug": "word-ladder", "difficulty": "困难", "level": "Hard", "module": "08-graph-search", "tags": ["广度优先搜索", "哈希表", "字符串"]},
+    {"id": 200, "title": "岛屿数量", "slug": "number-of-islands", "difficulty": "中等", "level": "Medium", "module": "08-graph-search", "tags": ["深度优先搜索", "广度优先搜索", "并查集", "矩阵"]},
+    {"id": 207, "title": "课程表", "slug": "course-schedule", "difficulty": "中等", "level": "Medium", "module": "08-graph-search", "tags": ["图", "拓扑排序", "广度优先搜索"]},
+    {"id": 547, "title": "省份数量", "slug": "number-of-provinces", "difficulty": "中等", "level": "Medium", "module": "08-graph-search", "tags": ["图", "深度优先搜索", "并查集"]},
+    {"id": 994, "title": "腐烂的橘子", "slug": "rotting-oranges", "difficulty": "中等", "level": "Medium", "module": "08-graph-search", "tags": ["广度优先搜索", "矩阵"]},
+
+    {"id": 22, "title": "括号生成", "slug": "generate-parentheses", "difficulty": "中等", "level": "Medium", "module": "09-backtracking", "tags": ["字符串", "回溯"]},
+    {"id": 39, "title": "组合总和", "slug": "combination-sum", "difficulty": "中等", "level": "Medium", "module": "09-backtracking", "tags": ["数组", "回溯"]},
+    {"id": 46, "title": "全排列", "slug": "permutations", "difficulty": "中等", "level": "Medium", "module": "09-backtracking", "tags": ["数组", "回溯"]},
+    {"id": 51, "title": "N 皇后", "slug": "n-queens", "difficulty": "困难", "level": "Hard", "module": "09-backtracking", "tags": ["回溯", "数组"]},
+    {"id": 78, "title": "子集", "slug": "subsets", "difficulty": "中等", "level": "Medium", "module": "09-backtracking", "tags": ["数组", "回溯", "位运算"]},
+    {"id": 79, "title": "单词搜索", "slug": "word-search", "difficulty": "中等", "level": "Medium", "module": "09-backtracking", "tags": ["数组", "矩阵", "回溯"]},
+
+    {"id": 70, "title": "爬楼梯", "slug": "climbing-stairs", "difficulty": "简单", "level": "Easy", "module": "10-dynamic-programming", "tags": ["动态规划", "记忆化搜索"]},
+    {"id": 72, "title": "编辑距离", "slug": "edit-distance", "difficulty": "困难", "level": "Hard", "module": "10-dynamic-programming", "tags": ["字符串", "动态规划"]},
+    {"id": 121, "title": "买卖股票的最佳时机", "slug": "best-time-to-buy-and-sell-stock", "difficulty": "简单", "level": "Easy", "module": "10-dynamic-programming", "tags": ["数组", "动态规划", "贪心"]},
+    {"id": 198, "title": "打家劫舍", "slug": "house-robber", "difficulty": "中等", "level": "Medium", "module": "10-dynamic-programming", "tags": ["数组", "动态规划"]},
+    {"id": 300, "title": "最长递增子序列", "slug": "longest-increasing-subsequence", "difficulty": "中等", "level": "Medium", "module": "10-dynamic-programming", "tags": ["数组", "动态规划", "二分查找"]},
+    {"id": 322, "title": "零钱兑换", "slug": "coin-change", "difficulty": "中等", "level": "Medium", "module": "10-dynamic-programming", "tags": ["数组", "动态规划"]},
+    {"id": 1143, "title": "最长公共子序列", "slug": "longest-common-subsequence", "difficulty": "中等", "level": "Medium", "module": "10-dynamic-programming", "tags": ["字符串", "动态规划"]},
+
+    {"id": 45, "title": "跳跃游戏 II", "slug": "jump-game-ii", "difficulty": "中等", "level": "Medium", "module": "11-greedy", "tags": ["数组", "贪心", "动态规划"]},
+    {"id": 55, "title": "跳跃游戏", "slug": "jump-game", "difficulty": "中等", "level": "Medium", "module": "11-greedy", "tags": ["数组", "贪心"]},
+    {"id": 135, "title": "分发糖果", "slug": "candy", "difficulty": "困难", "level": "Hard", "module": "11-greedy", "tags": ["数组", "贪心"]},
+    {"id": 435, "title": "无重叠区间", "slug": "non-overlapping-intervals", "difficulty": "中等", "level": "Medium", "module": "11-greedy", "tags": ["数组", "贪心", "排序"]},
+    {"id": 763, "title": "划分字母区间", "slug": "partition-labels", "difficulty": "中等", "level": "Medium", "module": "11-greedy", "tags": ["字符串", "贪心", "哈希表"]},
+
+    {"id": 23, "title": "合并 K 个升序链表", "slug": "merge-k-sorted-lists", "difficulty": "困难", "level": "Hard", "module": "12-heap-top-k", "tags": ["链表", "堆", "分治"]},
+    {"id": 215, "title": "数组中的第 K 个最大元素", "slug": "kth-largest-element-in-an-array", "difficulty": "中等", "level": "Medium", "module": "12-heap-top-k", "tags": ["数组", "堆", "分治", "快速选择"]},
+    {"id": 295, "title": "数据流的中位数", "slug": "find-median-from-data-stream", "difficulty": "困难", "level": "Hard", "module": "12-heap-top-k", "tags": ["设计", "堆", "数据流"]},
+    {"id": 347, "title": "前 K 个高频元素", "slug": "top-k-frequent-elements", "difficulty": "中等", "level": "Medium", "module": "12-heap-top-k", "tags": ["哈希表", "堆", "桶排序"]},
+
+    {"id": 136, "title": "只出现一次的数字", "slug": "single-number", "difficulty": "简单", "level": "Easy", "module": "13-prefix-sum-bit", "tags": ["位运算", "数组"]},
+    {"id": 238, "title": "除自身以外数组的乘积", "slug": "product-of-array-except-self", "difficulty": "中等", "level": "Medium", "module": "13-prefix-sum-bit", "tags": ["数组", "前缀和"]},
+    {"id": 303, "title": "区域和检索 - 数组不可变", "slug": "range-sum-query-immutable", "difficulty": "简单", "level": "Easy", "module": "13-prefix-sum-bit", "tags": ["数组", "前缀和", "设计"]},
+    {"id": 304, "title": "二维区域和检索 - 矩阵不可变", "slug": "range-sum-query-2d-immutable", "difficulty": "中等", "level": "Medium", "module": "13-prefix-sum-bit", "tags": ["数组", "矩阵", "前缀和", "设计"]},
+    {"id": 338, "title": "比特位计数", "slug": "counting-bits", "difficulty": "简单", "level": "Easy", "module": "13-prefix-sum-bit", "tags": ["位运算", "动态规划"]}
+  ]
+}

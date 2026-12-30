@@ -1,0 +1,20 @@
+# Go build/test artifacts
+*.exe
+*.test
+*.out
+coverage.*
+
+# Local editor and tooling state
+.vscode/ipch/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Never commit credentials or editor login state
+.leetcode/
+cookie*.txt
+session*.txt
+
+# LeetCode extension scratch files are kept outside the main Go module.
+playground/leetcode-cn/*
+!playground/leetcode-cn/.gitkeep

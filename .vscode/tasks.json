@@ -1,0 +1,172 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Go: 测试当前题目",
+      "detail": "在当前编辑文件所在目录执行 go test -v -count=1 .；请先打开某道题的 solution.go 或 solution_test.go",
+      "type": "process",
+      "command": "C:\\Users\\Raphael\\Tools\\go\\bin\\go.exe",
+      "args": [
+        "test",
+        "-v",
+        "-count=1",
+        "."
+      ],
+      "options": {
+        "cwd": "${fileDirname}"
+      },
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Go: 编译当前题目",
+      "detail": "编译当前题目包的测试二进制但不运行测试，用来快速检查语法和类型",
+      "type": "process",
+      "command": "C:\\Users\\Raphael\\Tools\\go\\bin\\go.exe",
+      "args": [
+        "test",
+        "-run",
+        "^$",
+        "-count=1",
+        "."
+      ],
+      "options": {
+        "cwd": "${fileDirname}"
+      },
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Go: 全部测试",
+      "detail": "运行全仓库测试，提交或修改共享代码后的回归入口",
+      "type": "process",
+      "command": "C:\\Users\\Raphael\\Tools\\go\\bin\\go.exe",
+      "args": [
+        "test",
+        "-count=1",
+        "./..."
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Go: 静态检查",
+      "detail": "运行 go vet ./...，检查可疑代码与常见错误",
+      "type": "process",
+      "command": "C:\\Users\\Raphael\\Tools\\go\\bin\\go.exe",
+      "args": [
+        "vet",
+        "./..."
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "工程: 校验题库与计划",
+      "detail": "检查 70 道题的目录、README 章节、本地链接、计划覆盖与 VS Code 配置",
+      "type": "process",
+      "command": "C:\\Users\\Raphael\\Tools\\go\\bin\\go.exe",
+      "args": [
+        "run",
+        "./tools/verify"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "工程: 查看刷题进度",
+      "detail": "统计 PLAN.md 中已勾选的题目、复盘任务与每日打卡",
+      "type": "process",
+      "command": "C:\\Users\\Raphael\\Tools\\go\\bin\\go.exe",
+      "args": [
+        "run",
+        "./tools/progress"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "工程: 同步力扣账号数据",
+      "detail": "通过本地代理读取力扣账号公开解题统计，写入 docs/leetcode-profile.md；不会读取或保存登录凭证",
+      "type": "process",
+      "command": "C:\\Users\\Raphael\\Tools\\go\\bin\\go.exe",
+      "args": [
+        "run",
+        "./tools/lcsync"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "工程: 重新生成计划与索引（保留勾选）",
+      "detail": "根据 curriculum.json 和 plan.json 重建 PLAN.md、模块首页与索引，并保留 PLAN.md 中已有的勾选状态",
+      "type": "process",
+      "command": "C:\\Users\\Raphael\\Tools\\go\\bin\\go.exe",
+      "args": [
+        "run",
+        "./tools/gencurriculum"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}
