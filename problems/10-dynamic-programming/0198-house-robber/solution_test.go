@@ -9,7 +9,7 @@ import (
 func robBrute(nums []int) int {
 	n := len(nums)
 	best := 0
-	for mask := 0; mask < 1<<n; mask++ {
+	for mask := range 1 << n {
 		if mask&(mask<<1) != 0 {
 			continue
 		}
@@ -55,7 +55,7 @@ func TestRob(t *testing.T) {
 
 func TestRobDifferential(t *testing.T) {
 	rng := rand.New(rand.NewSource(2024198))
-	for iter := 0; iter < 400; iter++ {
+	for iter := range 400 {
 		n := rng.Intn(13) // 保证 2^n 枚举可行
 		nums := make([]int, n)
 		for i := range nums {

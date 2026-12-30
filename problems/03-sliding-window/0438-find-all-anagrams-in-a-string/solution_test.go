@@ -49,7 +49,7 @@ func TestFindAnagrams(t *testing.T) {
 func TestFindAnagramsDifferential(t *testing.T) {
 	r := rand.New(rand.NewSource(20241203))
 	alphabet := []byte("abc")
-	for iter := 0; iter < 600; iter++ {
+	for range 600 {
 		s := randomString(r, alphabet, r.Intn(20))
 		p := randomString(r, alphabet, r.Intn(4))
 		got1 := findAnagrams(s, p)

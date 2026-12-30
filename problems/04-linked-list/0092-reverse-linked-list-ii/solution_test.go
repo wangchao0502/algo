@@ -77,7 +77,7 @@ func TestReverseBetween(t *testing.T) {
 
 func TestReverseBetweenRandom(t *testing.T) {
 	rng := rand.New(rand.NewSource(92))
-	for round := 0; round < 300; round++ {
+	for round := range 300 {
 		n := rng.Intn(12) + 1
 		vals := make([]int, n)
 		for i := range vals {

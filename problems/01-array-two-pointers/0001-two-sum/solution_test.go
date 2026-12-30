@@ -63,7 +63,7 @@ func TestTwoSum(t *testing.T) {
 // 且“是否无解”必须一致。存在多组答案时只校验合法性，不比较具体下标。
 func TestTwoSumRandomized(t *testing.T) {
 	rng := rand.New(rand.NewSource(20251230))
-	for iter := 0; iter < 500; iter++ {
+	for range 500 {
 		n := rng.Intn(9)
 		nums := make([]int, n)
 		for i := range nums {

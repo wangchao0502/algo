@@ -12,7 +12,7 @@ func findAnagrams(s, p string) []int {
 		target[p[i]-'a']++
 	}
 	matched := 0
-	for c := 0; c < 26; c++ {
+	for c := range 26 {
 		if target[c] == 0 {
 			matched++
 		}

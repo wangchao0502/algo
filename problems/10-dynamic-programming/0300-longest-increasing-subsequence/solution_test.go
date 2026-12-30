@@ -63,7 +63,7 @@ func TestLengthOfLIS(t *testing.T) {
 
 func TestLengthOfLISDifferential(t *testing.T) {
 	rng := rand.New(rand.NewSource(2024300))
-	for iter := 0; iter < 250; iter++ {
+	for iter := range 250 {
 		n := rng.Intn(13) // 保证 2^n 子集枚举可行
 		nums := make([]int, n)
 		for i := range nums {

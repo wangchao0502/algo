@@ -76,7 +76,7 @@ func TestExist(t *testing.T) {
 func TestExistRandomized(t *testing.T) {
 	rng := rand.New(rand.NewSource(20251230))
 	letters := []byte{'A', 'B', 'C'}
-	for iteration := 0; iteration < 500; iteration++ {
+	for range 500 {
 		rows := 1 + rng.Intn(3)
 		cols := 1 + rng.Intn(3)
 		original := make([][]byte, rows)

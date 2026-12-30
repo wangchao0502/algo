@@ -149,7 +149,7 @@ func TestMinStackRandomModel(t *testing.T) {
 			st := builder.build()
 			model := []int{}
 			modelMin := 0
-			for step := 0; step < 2000; step++ {
+			for step := range 2000 {
 				op := r.Intn(4)
 				if len(model) == 0 && op != 0 {
 					op = 0 // 栈空时只允许 Push

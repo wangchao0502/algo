@@ -42,7 +42,7 @@ func lengthOfLIS(nums []int) int {
 	best := 1
 	for i := range nums {
 		dp[i] = 1
-		for j := 0; j < i; j++ {
+		for j := range i {
 			if nums[j] < nums[i] && dp[j]+1 > dp[i] {
 				dp[i] = dp[j] + 1
 			}

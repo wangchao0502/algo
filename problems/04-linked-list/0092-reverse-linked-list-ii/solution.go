@@ -21,7 +21,7 @@ func reverseBetween(head *ListNode, left int, right int) *ListNode {
 	}
 	cur := prev.Next // cur 始终是当前已处理部分的第一个节点（原区间头）
 	// 每轮把 cur 的后继 next 摘下来，插到 prev 后面。
-	for i := 0; i < right-left; i++ {
+	for range right - left {
 		next := cur.Next
 		cur.Next = next.Next
 		next.Next = prev.Next

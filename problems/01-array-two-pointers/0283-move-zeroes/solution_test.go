@@ -55,7 +55,7 @@ func TestMoveZeroes(t *testing.T) {
 // 结果一致、非零元素相对顺序不变、所有零都位于尾部。
 func TestMoveZeroesRandomized(t *testing.T) {
 	rng := rand.New(rand.NewSource(283))
-	for iter := 0; iter < 500; iter++ {
+	for range 500 {
 		n := rng.Intn(12)
 		input := make([]int, n)
 		for i := range input {

@@ -30,7 +30,7 @@ func canJumpDP(nums []int) bool {
 	reachable := make([]bool, n)
 	reachable[0] = true
 	for i := 1; i < n; i++ {
-		for j := 0; j < i; j++ {
+		for j := range i {
 			if reachable[j] && j+nums[j] >= i {
 				reachable[i] = true
 				break

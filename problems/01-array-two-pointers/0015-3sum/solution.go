@@ -10,7 +10,7 @@ func threeSum(nums []int) [][]int {
 	sort.Ints(a)
 	result := [][]int{}
 	n := len(a)
-	for i := 0; i < n-2; i++ {
+	for i := range n - 2 {
 		if i > 0 && a[i] == a[i-1] {
 			// 跳过重复的固定值，避免产生重复三元组。
 			continue
@@ -49,7 +49,7 @@ func threeSum(nums []int) [][]int {
 func threeSumHash(nums []int) [][]int {
 	n := len(nums)
 	found := make(map[[3]int]struct{})
-	for i := 0; i < n-2; i++ {
+	for i := range n - 2 {
 		seen := make(map[int]struct{}, n-i-1)
 		for j := i + 1; j < n; j++ {
 			need := -nums[i] - nums[j]

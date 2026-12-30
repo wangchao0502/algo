@@ -9,7 +9,7 @@ func jump(nums []int) int {
 		return 0
 	}
 	jumps, end, farthest := 0, 0, 0
-	for i := 0; i < n-1; i++ {
+	for i := range n - 1 {
 		if i > farthest {
 			return -1 // 当前位置不可能是任何一步的落点
 		}
@@ -43,7 +43,7 @@ func jumpDP(nums []int) int {
 		dp[i] = inf
 	}
 	for i := 1; i < n; i++ {
-		for j := 0; j < i; j++ {
+		for j := range i {
 			if dp[j] != inf && j+nums[j] >= i && dp[j]+1 < dp[i] {
 				dp[i] = dp[j] + 1
 			}

@@ -54,7 +54,7 @@ func TestLadderLengthRandomized(t *testing.T) {
 			}
 		}
 	}
-	for iteration := 0; iteration < 500; iteration++ {
+	for iteration := range 500 {
 		wordList := make([]string, 0, len(allWords))
 		for _, word := range allWords {
 			if rng.Intn(2) == 0 {

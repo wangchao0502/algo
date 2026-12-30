@@ -77,7 +77,7 @@ func TestNumArrayInputIsolation(t *testing.T) {
 
 func TestNumArrayRandomized(t *testing.T) {
 	rng := rand.New(rand.NewSource(303))
-	for trial := 0; trial < 100; trial++ {
+	for trial := range 100 {
 		n := rng.Intn(20) + 1
 		nums := make([]int, n)
 		for i := range nums {
@@ -86,7 +86,7 @@ func TestNumArrayRandomized(t *testing.T) {
 		prefix := Constructor(nums)
 		brute := ConstructorBrute(nums)
 
-		for q := 0; q < 20; q++ {
+		for range 20 {
 			left := rng.Intn(n)
 			right := rng.Intn(n)
 			if left > right {

@@ -51,7 +51,7 @@ func TestMaxArea(t *testing.T) {
 // TestMaxAreaRandomized 用固定随机种子比较双指针与暴力枚举，确保每一步的贪心舍弃都不会漏掉更优解。
 func TestMaxAreaRandomized(t *testing.T) {
 	rng := rand.New(rand.NewSource(11))
-	for iter := 0; iter < 500; iter++ {
+	for range 500 {
 		n := rng.Intn(16)
 		height := make([]int, n)
 		for i := range height {

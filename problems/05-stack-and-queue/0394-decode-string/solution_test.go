@@ -48,7 +48,7 @@ func TestDecodeString(t *testing.T) {
 // TestDecodeStringDifferential 用固定种子生成合法的嵌套编码串，比较栈与递归两种实现。
 func TestDecodeStringDifferential(t *testing.T) {
 	r := rand.New(rand.NewSource(20241203))
-	for iter := 0; iter < 200; iter++ {
+	for range 200 {
 		s := randomEncoded(r, 3)
 		got1 := decodeString(s)
 		got2 := decodeStringRecursive(s)
@@ -62,13 +62,13 @@ func TestDecodeStringDifferential(t *testing.T) {
 func randomEncoded(r *rand.Rand, depth int) string {
 	var b strings.Builder
 	parts := r.Intn(3) + 1
-	for i := 0; i < parts; i++ {
+	for range parts {
 		if depth > 0 && r.Intn(2) == 0 {
 			fmt.Fprintf(&b, "%d[%s]", r.Intn(4)+1, randomEncoded(r, depth-1))
 			continue
 		}
 		n := r.Intn(3) + 1
-		for j := 0; j < n; j++ {
+		for range n {
 			b.WriteByte(byte('a' + r.Intn(3)))
 		}
 	}

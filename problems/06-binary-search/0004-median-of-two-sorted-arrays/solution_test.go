@@ -53,7 +53,7 @@ func TestFindMedianSortedArrays(t *testing.T) {
 
 func TestFindMedianSortedArraysDifferential(t *testing.T) {
 	rng := rand.New(rand.NewSource(4))
-	for trial := 0; trial < 1000; trial++ {
+	for trial := range 1000 {
 		m := rng.Intn(11)
 		n := rng.Intn(11)
 		if m+n == 0 {

@@ -89,7 +89,7 @@ func assertInPlaceState(t *testing.T, input, got []int) {
 // TestFirstMissingPositiveRandomized 用固定随机种子比较两种实现，并验证原地实现的数组状态。
 func TestFirstMissingPositiveRandomized(t *testing.T) {
 	rng := rand.New(rand.NewSource(41))
-	for iter := 0; iter < 500; iter++ {
+	for range 500 {
 		n := rng.Intn(13)
 		nums := make([]int, n)
 		for i := range nums {

@@ -71,7 +71,7 @@ func TestGroupAnagrams(t *testing.T) {
 // 分组的字符串一定互为异位词、每个输入字符串恰好出现一次、组顺序不影响结果。
 func TestGroupAnagramsRandomized(t *testing.T) {
 	rng := rand.New(rand.NewSource(49))
-	for iter := 0; iter < 300; iter++ {
+	for range 300 {
 		n := rng.Intn(13)
 		strs := make([]string, n)
 		for i := range strs {

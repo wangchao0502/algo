@@ -40,7 +40,7 @@ func verifyTopKProfile(t *testing.T, label string, nums []int, k int, got []int)
 	}
 	sort.Sort(sort.Reverse(sort.IntSlice(allFreqs)))
 	sort.Sort(sort.Reverse(sort.IntSlice(gotFreqs)))
-	for i := 0; i < k; i++ {
+	for i := range k {
 		if gotFreqs[i] != allFreqs[i] {
 			t.Fatalf("%s: nums=%v, k=%d, 结果频率序列 %v 不是最大的前 %d 个频率 %v", label, nums, k, gotFreqs, k, allFreqs)
 		}
@@ -102,7 +102,7 @@ func TestTopKFrequentRandomized(t *testing.T) {
 		{name: "topKFrequentBucket(桶排序)", fn: topKFrequentBucket},
 	}
 
-	for trial := 0; trial < 150; trial++ {
+	for range 150 {
 		n := rng.Intn(30) + 1
 		nums := make([]int, n)
 		distinct := make(map[int]struct{})

@@ -58,7 +58,7 @@ func TestSearch(t *testing.T) {
 
 func TestSearchDifferential(t *testing.T) {
 	rng := rand.New(rand.NewSource(704))
-	for trial := 0; trial < 500; trial++ {
+	for trial := range 500 {
 		n := rng.Intn(21)
 		nums := make([]int, n)
 		for i := range nums {

@@ -47,7 +47,7 @@ func TestLengthOfLongestSubstring(t *testing.T) {
 func TestLengthOfLongestSubstringDifferential(t *testing.T) {
 	r := rand.New(rand.NewSource(20241203))
 	alphabet := []byte("abcd")
-	for iter := 0; iter < 600; iter++ {
+	for range 600 {
 		n := r.Intn(25)
 		buf := make([]byte, n)
 		for i := range buf {

@@ -56,7 +56,7 @@ func TestSubarraySum(t *testing.T) {
 // TestSubarraySumRandomized 用固定随机种子让前后缀哈希与暴力枚举在一组小数组上逐一对照。
 func TestSubarraySumRandomized(t *testing.T) {
 	rng := rand.New(rand.NewSource(560))
-	for iter := 0; iter < 600; iter++ {
+	for range 600 {
 		n := rng.Intn(11)
 		nums := make([]int, n)
 		for i := range nums {

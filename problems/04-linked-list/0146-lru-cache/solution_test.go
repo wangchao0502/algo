@@ -157,10 +157,10 @@ func TestLRUCache(t *testing.T) {
 
 func TestLRUCacheRandomAgainstModel(t *testing.T) {
 	rng := rand.New(rand.NewSource(146))
-	for round := 0; round < 30; round++ {
+	for round := range 30 {
 		capacity := rng.Intn(5) + 1
 		ops := make([]lruOp, 0, 300)
-		for i := 0; i < 300; i++ {
+		for range 300 {
 			if rng.Intn(2) == 0 {
 				ops = append(ops, lruPut(rng.Intn(7), rng.Intn(100)))
 			} else {

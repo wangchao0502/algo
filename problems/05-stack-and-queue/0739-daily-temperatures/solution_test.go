@@ -46,7 +46,7 @@ func TestDailyTemperatures(t *testing.T) {
 // TestDailyTemperaturesDifferential 用固定种子随机温度序列比较单调栈、暴力与 O(n^2) 标准解。
 func TestDailyTemperaturesDifferential(t *testing.T) {
 	r := rand.New(rand.NewSource(20241203))
-	for iter := 0; iter < 600; iter++ {
+	for range 600 {
 		n := r.Intn(30)
 		temps := make([]int, n)
 		for i := range temps {

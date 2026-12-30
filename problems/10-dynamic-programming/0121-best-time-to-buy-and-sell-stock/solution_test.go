@@ -48,7 +48,7 @@ func TestMaxProfit(t *testing.T) {
 
 func TestMaxProfitDifferential(t *testing.T) {
 	rng := rand.New(rand.NewSource(2024121))
-	for iter := 0; iter < 500; iter++ {
+	for iter := range 500 {
 		n := rng.Intn(25)
 		prices := make([]int, n)
 		for i := range prices {

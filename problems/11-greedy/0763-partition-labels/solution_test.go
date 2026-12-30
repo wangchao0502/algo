@@ -12,7 +12,7 @@ func validPartition(runes []rune, parts []int) bool {
 	partOf := make([]int, n)
 	pos := 0
 	for p, length := range parts {
-		for k := 0; k < length; k++ {
+		for range length {
 			partOf[pos] = p
 			pos++
 		}
@@ -38,10 +38,10 @@ func partitionLabelsBrute(s string) []int {
 		return []int{}
 	}
 	var best []int
-	for cuts := 0; cuts < 1<<(n-1); cuts++ {
+	for cuts := range 1 << (n - 1) {
 		parts := make([]int, 0)
 		start := 0
-		for i := 0; i < n-1; i++ {
+		for i := range n - 1 {
 			if cuts&(1<<i) != 0 {
 				parts = append(parts, i-start+1)
 				start = i + 1
@@ -87,7 +87,7 @@ func TestPartitionLabels(t *testing.T) {
 func TestPartitionLabelsDifferential(t *testing.T) {
 	rng := rand.New(rand.NewSource(2024763))
 	alphabets := [][]rune{[]rune("ab"), []rune("abc"), []rune("abcd")}
-	for iter := 0; iter < 400; iter++ {
+	for iter := range 400 {
 		alphabet := alphabets[rng.Intn(len(alphabets))]
 		n := rng.Intn(11)
 		runes := make([]rune, n)

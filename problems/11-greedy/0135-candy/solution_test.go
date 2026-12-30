@@ -78,7 +78,7 @@ func TestCandy(t *testing.T) {
 func TestCandyDifferential(t *testing.T) {
 	rng := rand.New(rand.NewSource(2024135))
 	// 小规模与暴力枚举对照，捕获“下降段比上升段长”等边界。
-	for iter := 0; iter < 80; iter++ {
+	for iter := range 80 {
 		n := 1 + rng.Intn(6)
 		ratings := make([]int, n)
 		for i := range ratings {
@@ -93,7 +93,7 @@ func TestCandyDifferential(t *testing.T) {
 		}
 	}
 	// 较大规模下两种 O(n) 实现互相校验。
-	for iter := 0; iter < 1000; iter++ {
+	for iter := range 1000 {
 		n := rng.Intn(40)
 		ratings := make([]int, n)
 		for i := range ratings {

@@ -49,7 +49,7 @@ func TestClimbStairs(t *testing.T) {
 func TestClimbStairsDifferential(t *testing.T) {
 	rng := rand.New(rand.NewSource(2024070))
 	// 小 n 与指数级暴力递归对照。
-	for iter := 0; iter < 80; iter++ {
+	for iter := range 80 {
 		n := rng.Intn(21)
 		want := climbStairsBrute(n)
 		if got := climbStairs(n); got != want {
@@ -63,7 +63,7 @@ func TestClimbStairsDifferential(t *testing.T) {
 		}
 	}
 	// 较大 n 下三种多项式实现互相校验。
-	for iter := 0; iter < 300; iter++ {
+	for iter := range 300 {
 		n := rng.Intn(46)
 		want := climbStairs(n)
 		if got := climbStairsMemo(n); got != want {

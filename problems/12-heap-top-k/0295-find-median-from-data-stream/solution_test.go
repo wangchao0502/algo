@@ -112,13 +112,13 @@ func medianOfSorted(nums []int) float64 {
 
 func TestMedianFinderRandomized(t *testing.T) {
 	rng := rand.New(rand.NewSource(295))
-	for trial := 0; trial < 50; trial++ {
+	for trial := range 50 {
 		finders := []medianFinder{
 			func() medianFinder { f := Constructor(); return &f }(),
 			func() medianFinder { f := ConstructorSorted(); return &f }(),
 		}
 		var all []int
-		for step := 0; step < 60; step++ {
+		for range 60 {
 			if len(all) == 0 || rng.Intn(3) != 0 {
 				v := rng.Intn(41) - 20
 				all = append(all, v)

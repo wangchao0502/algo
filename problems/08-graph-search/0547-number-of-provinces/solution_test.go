@@ -78,7 +78,7 @@ func TestFindCircleNumChain(t *testing.T) {
 // TestFindCircleNumRandomized 用固定种子生成对称邻接矩阵，比较 DFS 与并查集的结果。
 func TestFindCircleNumRandomized(t *testing.T) {
 	rng := rand.New(rand.NewSource(20251230))
-	for iteration := 0; iteration < 200; iteration++ {
+	for range 200 {
 		n := rng.Intn(13)
 		matrix := make([][]int, n)
 		for i := range matrix {

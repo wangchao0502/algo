@@ -69,7 +69,7 @@ func TestReverseList(t *testing.T) {
 
 func TestReverseListRandom(t *testing.T) {
 	rng := rand.New(rand.NewSource(206))
-	for round := 0; round < 300; round++ {
+	for round := range 300 {
 		vals := make([]int, rng.Intn(13))
 		for i := range vals {
 			vals[i] = rng.Intn(41) - 20

@@ -79,7 +79,7 @@ func TestMergeKListsRandomized(t *testing.T) {
 		{name: "mergeKListsDivideAndConquer(分治)", fn: mergeKListsDivideAndConquer},
 	}
 
-	for trial := 0; trial < 100; trial++ {
+	for trial := range 100 {
 		k := rng.Intn(6) + 1
 		lists := make([][]int, k)
 		var all []int

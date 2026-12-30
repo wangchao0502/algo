@@ -49,7 +49,7 @@ func TestSearchInsert(t *testing.T) {
 
 func TestSearchInsertDifferential(t *testing.T) {
 	rng := rand.New(rand.NewSource(35))
-	for trial := 0; trial < 500; trial++ {
+	for trial := range 500 {
 		n := rng.Intn(31)
 		// 35 题保证元素互不相同，差分测试也生成严格递增的随机数组。
 		set := make(map[int]bool, n)

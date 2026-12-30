@@ -49,7 +49,7 @@ func eraseOverlapIntervalsDP(intervals [][]int) int {
 	best := 1
 	for i := range sorted {
 		dp[i] = 1
-		for j := 0; j < i; j++ {
+		for j := range i {
 			// 排序后 end_j <= end_i，所以所有能接在 i 前面的区间都满足 j < i。
 			if sorted[j][1] <= sorted[i][0] && dp[j]+1 > dp[i] {
 				dp[i] = dp[j] + 1

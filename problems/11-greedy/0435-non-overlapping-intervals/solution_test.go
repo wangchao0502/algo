@@ -10,7 +10,7 @@ import (
 func maxNonOverlappingBrute(intervals [][]int) int {
 	n := len(intervals)
 	best := 0
-	for mask := 0; mask < 1<<n; mask++ {
+	for mask := range 1 << n {
 		count := 0
 		ok := true
 		for i := 0; i < n && ok; i++ {
@@ -84,7 +84,7 @@ func TestEraseOverlapIntervals(t *testing.T) {
 
 func TestEraseOverlapIntervalsDifferential(t *testing.T) {
 	rng := rand.New(rand.NewSource(2024435))
-	for iter := 0; iter < 400; iter++ {
+	for iter := range 400 {
 		n := rng.Intn(11) // 保证 2^n 子集枚举可行
 		intervals := make([][]int, n)
 		for i := range intervals {

@@ -48,7 +48,7 @@ func TestMinWindow(t *testing.T) {
 func TestMinWindowDifferential(t *testing.T) {
 	r := rand.New(rand.NewSource(20241203))
 	alphabet := []byte("abc")
-	for iter := 0; iter < 500; iter++ {
+	for range 500 {
 		s := randomString(r, alphabet, r.Intn(12))
 		tStr := randomString(r, alphabet, r.Intn(3)+1)
 
@@ -89,7 +89,7 @@ func covers(window, t string) bool {
 	for i := range t {
 		want[t[i]]++
 	}
-	for c := 0; c < 128; c++ {
+	for c := range 128 {
 		if have[c] < want[c] {
 			return false
 		}

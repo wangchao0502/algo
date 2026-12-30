@@ -44,14 +44,14 @@ func TestSingleNumber(t *testing.T) {
 
 func TestSingleNumberRandomized(t *testing.T) {
 	rng := rand.New(rand.NewSource(136))
-	for trial := 0; trial < 200; trial++ {
+	for trial := range 200 {
 		pairs := rng.Intn(30)
 		unique := rng.Intn(41) - 20
 		used := map[int]bool{unique: true}
 
 		nums := make([]int, 0, 2*pairs+1)
 		nums = append(nums, unique)
-		for i := 0; i < pairs; i++ {
+		for range pairs {
 			for {
 				v := rng.Intn(41) - 20
 				if used[v] {

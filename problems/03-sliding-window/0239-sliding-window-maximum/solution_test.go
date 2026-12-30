@@ -49,7 +49,7 @@ func TestMaxSlidingWindow(t *testing.T) {
 // TestMaxSlidingWindowDifferential 用固定种子随机数组比较单调队列、最大堆与暴力解。
 func TestMaxSlidingWindowDifferential(t *testing.T) {
 	r := rand.New(rand.NewSource(20241203))
-	for iter := 0; iter < 600; iter++ {
+	for range 600 {
 		n := r.Intn(25) + 1
 		nums := make([]int, n)
 		for i := range nums {

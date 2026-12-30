@@ -46,7 +46,7 @@ func TestFindMin(t *testing.T) {
 
 func TestFindMinDifferential(t *testing.T) {
 	rng := rand.New(rand.NewSource(153))
-	for trial := 0; trial < 500; trial++ {
+	for trial := range 500 {
 		n := rng.Intn(30)
 		sorted := make([]int, 0, n)
 		seen := make(map[int]bool, n)

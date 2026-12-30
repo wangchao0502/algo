@@ -112,7 +112,7 @@ func findMedianSortedArraysMerge(nums1, nums2 []int) float64 {
 	need := (total + 1) / 2 // 从左半部分依次取出的元素个数
 	i, j := 0, 0
 	cur := 0
-	for count := 0; count < need; count++ {
+	for range need {
 		if i < len(nums1) && (j >= len(nums2) || nums1[i] <= nums2[j]) {
 			cur = nums1[i]
 			i++

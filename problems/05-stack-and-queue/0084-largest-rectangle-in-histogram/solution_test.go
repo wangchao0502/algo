@@ -46,7 +46,7 @@ func TestLargestRectangleArea(t *testing.T) {
 // TestLargestRectangleAreaDifferential 用固定种子生成小数组，比较单调栈、分治与暴力枚举。
 func TestLargestRectangleAreaDifferential(t *testing.T) {
 	r := rand.New(rand.NewSource(20241203))
-	for iter := 0; iter < 600; iter++ {
+	for range 600 {
 		n := r.Intn(12)
 		heights := make([]int, n)
 		for i := range heights {
@@ -88,7 +88,7 @@ func TestLargestRectangleAreaLarge(t *testing.T) {
 	// 高度严格递增时，以第 i 根柱子为最矮柱子的矩形只能向右延伸，
 	// 面积为 (i+1)*(n-i)；取所有 i 的最大值作为期望。
 	want := 0
-	for i := 0; i < n; i++ {
+	for i := range n {
 		if area := (i + 1) * (n - i); area > want {
 			want = area
 		}

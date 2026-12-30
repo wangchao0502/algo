@@ -49,7 +49,7 @@ func TestMinSubArrayLen(t *testing.T) {
 // 比较滑动窗口与“前缀和 + 二分”，并用暴力枚举校验最短长度。
 func TestMinSubArrayLenDifferential(t *testing.T) {
 	r := rand.New(rand.NewSource(20241203))
-	for iter := 0; iter < 600; iter++ {
+	for range 600 {
 		n := r.Intn(15)
 		nums := make([]int, n)
 		for i := range nums {

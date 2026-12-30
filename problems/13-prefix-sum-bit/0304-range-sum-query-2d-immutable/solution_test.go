@@ -117,7 +117,7 @@ func TestNumMatrixInputIsolation(t *testing.T) {
 
 func TestNumMatrixRandomized(t *testing.T) {
 	rng := rand.New(rand.NewSource(304))
-	for trial := 0; trial < 80; trial++ {
+	for trial := range 80 {
 		rows := rng.Intn(6) + 1
 		cols := rng.Intn(6) + 1
 		matrix := make([][]int, rows)
@@ -130,7 +130,7 @@ func TestNumMatrixRandomized(t *testing.T) {
 		prefix := Constructor(matrix)
 		brute := ConstructorBrute(matrix)
 
-		for q := 0; q < 20; q++ {
+		for range 20 {
 			row1 := rng.Intn(rows)
 			row2 := rng.Intn(rows)
 			if row1 > row2 {

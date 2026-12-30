@@ -74,7 +74,7 @@ func TestProductExceptSelfRandomized(t *testing.T) {
 		{name: "productExceptSelfO1", fn: productExceptSelfO1},
 	}
 
-	for trial := 0; trial < 200; trial++ {
+	for trial := range 200 {
 		n := rng.Intn(9) + 1 // 1..9
 		nums := make([]int, n)
 		for i := range nums {

@@ -70,7 +70,7 @@ func TestTrap(t *testing.T) {
 // TestTrapRandomized 用固定随机种子把三种实现与按列暴力算法逐一对照。
 func TestTrapRandomized(t *testing.T) {
 	rng := rand.New(rand.NewSource(42))
-	for iter := 0; iter < 500; iter++ {
+	for range 500 {
 		n := rng.Intn(16)
 		height := make([]int, n)
 		for i := range height {

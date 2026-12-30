@@ -40,7 +40,7 @@ func TestCoinChange(t *testing.T) {
 
 func TestCoinChangeDifferential(t *testing.T) {
 	rng := rand.New(rand.NewSource(2024322))
-	for iter := 0; iter < 500; iter++ {
+	for iter := range 500 {
 		coinCount := 1 + rng.Intn(4)
 		coins := make([]int, coinCount)
 		for i := range coins {

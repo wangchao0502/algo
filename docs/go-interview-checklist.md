@@ -29,6 +29,7 @@
 - 二维切片每行独立分配：`make([][]int, m)` 后还要为每行 `make([]int, n)`。不要错误地以为 `make([][]int, m, n)` 会创建矩阵。
 - 切片判空：`len(s) == 0` 同时适用于 nil 和空切片；不要用 `s == nil` 判断逻辑空。
 - 遍历固定切片且只需要下标时，优先写 `for i := range nums`；需要元素值时可写 `for _, v := range nums` 或 `for i, v := range nums`。如果队列在循环中会 `append` 增长（BFS 按 `head < len(queue)` 推进）或下标需要跳过元素，不要机械改成 `range`，否则循环只覆盖进入循环时的快照长度。
+- Go 1.22+ 允许对整数使用 `range`：`for range 500` 表示重复 500 次，需要序号时写 `for i := range n`。整数 range 的边界只求值一次，因此不要改写每轮本来会重新求值的带副作用上界，例如 `for j := 0; j < rng.Intn(6); j++`。
 
 ### map
 

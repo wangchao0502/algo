@@ -52,7 +52,7 @@ func TestLongestConsecutive(t *testing.T) {
 // TestLongestConsecutiveRandomized 用固定随机种子比较哈希与排序两种实现。
 func TestLongestConsecutiveRandomized(t *testing.T) {
 	rng := rand.New(rand.NewSource(128))
-	for iter := 0; iter < 500; iter++ {
+	for range 500 {
 		n := rng.Intn(13)
 		nums := make([]int, n)
 		for i := range nums {

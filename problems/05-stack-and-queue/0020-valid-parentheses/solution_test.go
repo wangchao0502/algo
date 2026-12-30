@@ -50,7 +50,7 @@ func TestIsValid(t *testing.T) {
 func TestIsValidDifferential(t *testing.T) {
 	r := rand.New(rand.NewSource(20241203))
 	alphabet := []byte("()[]{}")
-	for iter := 0; iter < 800; iter++ {
+	for range 800 {
 		n := r.Intn(11)
 		buf := make([]byte, n)
 		for i := range buf {

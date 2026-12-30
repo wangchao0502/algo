@@ -39,7 +39,7 @@ func TestLongestCommonSubsequence(t *testing.T) {
 func TestLongestCommonSubsequenceDifferential(t *testing.T) {
 	rng := rand.New(rand.NewSource(2024143))
 	alphabet := []rune("abcd")
-	for iter := 0; iter < 500; iter++ {
+	for iter := range 500 {
 		a := randomString(rng, rng.Intn(10), alphabet)
 		b := randomString(rng, rng.Intn(10), alphabet)
 		want := longestCommonSubsequence(a, b)

@@ -17,7 +17,7 @@ func levelOrder(root *TreeNode) [][]int {
 	for len(queue) > 0 {
 		size := len(queue)
 		level := make([]int, 0, size)
-		for i := 0; i < size; i++ {
+		for range size {
 			node := queue[0]
 			queue = queue[1:]
 			level = append(level, node.Val)

@@ -62,7 +62,7 @@ func TestJump(t *testing.T) {
 
 func TestJumpDifferential(t *testing.T) {
 	rng := rand.New(rand.NewSource(2024045))
-	for iter := 0; iter < 600; iter++ {
+	for iter := range 600 {
 		n := rng.Intn(11)
 		nums := make([]int, n)
 		for i := range nums {

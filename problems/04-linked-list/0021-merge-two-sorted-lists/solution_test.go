@@ -75,7 +75,7 @@ func TestMergeTwoLists(t *testing.T) {
 
 func TestMergeTwoListsRandom(t *testing.T) {
 	rng := rand.New(rand.NewSource(21))
-	for round := 0; round < 300; round++ {
+	for round := range 300 {
 		a := randomSortedList(rng, rng.Intn(12))
 		b := randomSortedList(rng, rng.Intn(12))
 		want := mergeSortedSlices(a, b)

@@ -79,7 +79,7 @@ func TestReverseKGroupRandom(t *testing.T) {
 	rng := rand.New(rand.NewSource(25))
 	for n := 0; n <= 12; n++ {
 		for k := 1; k <= n+2; k++ {
-			for round := 0; round < 4; round++ {
+			for range 4 {
 				vals := make([]int, n)
 				for i := range vals {
 					vals[i] = rng.Intn(10) - 5

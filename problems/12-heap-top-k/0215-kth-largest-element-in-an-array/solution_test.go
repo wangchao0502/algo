@@ -49,7 +49,7 @@ func TestFindKthLargest(t *testing.T) {
 
 func TestFindKthLargestRandomized(t *testing.T) {
 	rng := rand.New(rand.NewSource(215))
-	for trial := 0; trial < 200; trial++ {
+	for trial := range 200 {
 		n := rng.Intn(30) + 1
 		nums := make([]int, n)
 		for i := range nums {

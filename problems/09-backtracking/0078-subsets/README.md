@@ -77,7 +77,7 @@ func subsetsIterative(nums []int) [][]int {
 	result := [][]int{{}}
 	for _, num := range nums {
 		size := len(result)
-		for i := 0; i < size; i++ {
+		for i := range size {
 			subset := make([]int, len(result[i])+1)
 			copy(subset, result[i])
 			subset[len(result[i])] = num

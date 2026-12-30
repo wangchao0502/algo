@@ -38,7 +38,7 @@ func TestMinDistance(t *testing.T) {
 func TestMinDistanceDifferential(t *testing.T) {
 	rng := rand.New(rand.NewSource(2024072))
 	alphabet := []rune("abcd")
-	for iter := 0; iter < 500; iter++ {
+	for iter := range 500 {
 		a := randomString(rng, rng.Intn(9), alphabet)
 		b := randomString(rng, rng.Intn(9), alphabet)
 		want := minDistance(a, b)

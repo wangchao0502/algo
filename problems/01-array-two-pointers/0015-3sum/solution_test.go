@@ -80,7 +80,7 @@ func canForm(nums, triple []int) bool {
 // 长度为 3、和为 0、下标可满足、整体不重复。
 func TestThreeSumRandomized(t *testing.T) {
 	rng := rand.New(rand.NewSource(15))
-	for iter := 0; iter < 400; iter++ {
+	for range 400 {
 		n := rng.Intn(10)
 		nums := make([]int, n)
 		for i := range nums {
