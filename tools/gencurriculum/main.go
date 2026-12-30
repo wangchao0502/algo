@@ -80,7 +80,7 @@ func renderPlan(c *repodata.Curriculum, p *repodata.Plan) string {
 	b.WriteString("3. **每天留下输出**：至少口述或写下「关键观察 → 状态/模板 → 易错点」三句话，并在复盘任务中记录错因。\n")
 	b.WriteString("4. **勾选方式**：把对应行的 `[ ]` 改成 `[x]`。计划、题目、每日打卡都分开计数，完成一项就勾一项。\n")
 	b.WriteString("5. **运行进度**：在 VS Code 任务中运行「工程: 查看刷题进度」，或在终端执行 `go run ./tools/progress`。无需联网即可统计本地勾选。\n")
-	b.WriteString("6. **题目链接说明**：每道题的「答题文件」是 `practice/` 中等待你实现的模板；「答案文件」是 `problems/` 中的参考实现；「讲解文件」是思路、多解法与易错点。建议先完成答题文件，再看答案和讲解。\n\n")
+	b.WriteString("6. **题目链接说明**：每道题的「答题」是 `practice/` 中等待你实现的模板；「答案」是 `problems/` 中的参考实现；「讲解」是思路、多解法与易错点。建议先完成答题，再看答案和讲解。\n\n")
 	b.WriteString("> **已有刷题基础者的加速用法**：如果你能在 10 分钟内独立写出并讲清某题，仍花 5 分钟对照替代解法、复杂度与易错点后即可勾选；把省下的时间投入薄弱模块、困难题和模拟面试。本机账号同步时已有 700+ 道力扣解题记录（见 [账号快照](docs/leetcode-profile.md)），不要为了凑勾选重复抄写已经熟练的模板题。\n\n")
 	fmt.Fprintf(&b, "当前题库：**%d 道题**（简单 %d / 中等 %d / 困难 %d），安排在 30 天中；Day 27 起不再加新题，进入错题重做与模拟面试。\n\n",
 		len(c.Problems), dcounts["简单"], dcounts["中等"], dcounts["困难"])
@@ -114,7 +114,7 @@ func renderPlan(c *repodata.Curriculum, p *repodata.Plan) string {
 				fmt.Fprintf(&b, "**新题（%d）**\n\n", len(d.Problems))
 				for _, id := range d.Problems {
 					q := problemByID(c, id)
-					fmt.Fprintf(&b, "- [ ] **%d. %s** · %s · [答题文件](practice/%s/solution.go) ｜ [答案文件](%s) ｜ [讲解文件](%s)  <!-- problem:%d -->\n",
+					fmt.Fprintf(&b, "- [ ] **%d. %s** · %s · [答题](practice/%s/solution.go) ｜ [答案](%s) ｜ [讲解](%s)  <!-- problem:%d -->\n",
 						q.ID, q.Title, q.Difficulty, practiceDir(q, d.Day), repodata.ProblemDirSlash(q)+"/solution.go", repodata.ReadmePath(q), q.ID)
 				}
 				b.WriteString("\n")
